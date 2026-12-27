@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rishabh Raj Singh | Freelance Web Developer</title>
+<meta name="claude:search" content="Freelance web developer portfolio for Rishabh Raj Singh, with services, rupee pricing, FAQ and an inquiry form. Dark navy design with blue and purple accents.">
+<meta name="description" content="Websites for creators, YouTubers, small businesses and personal brands by Rishabh Raj Singh.">
+<meta property="og:title" content="Rishabh Raj Singh | Freelance Web Developer">
+<meta property="og:description" content="Fast, professional websites for creators and businesses.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6bff'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial'%3ER.%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:#040611;color:#e8ebff;font-family:Inter,system-ui,sans-serif;margin:0;overflow-x:hidden}
+h1,h2,h3,.d{font-family:'Space Grotesk',Inter,sans-serif}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:2rem}
+section{max-width:72rem;margin:auto;padding:5rem 1.25rem}
+.glass{background:rgba(120,140,255,.07);border:1px solid rgba(140,150,255,.2);backdrop-filter:blur(12px);border-radius:1.25rem}
+.glow{transition:.25s}.glow:hover{border-color:#8b6cff;box-shadow:0 0 30px rgba(110,90,255,.3);transform:translateY(-4px)}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:99px;font-weight:600;background:linear-gradient(90deg,#2f6bff,#8b45f6);color:#fff;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:scale(1.03)}
+.alt{background:transparent;border:1px solid #4b57a8}
+input,select,textarea{width:100%;background:#0b1024;border:1px solid #2b356b;border-radius:.75rem;padding:.75rem;color:#fff}
+:focus-visible{outline:2px solid #7fb0ff;outline-offset:3px}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"><noscript>Please enable JavaScript to view this site.</noscript></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=window.React</script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.js"></script>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const CONFIG={
+  email:"rishabraj7982621@gmail.com",
+  whatsapp:"",            // country code + number, digits only, e.g. 91XXXXXXXXXX
+  formEndpoint:"https://formspree.io/f/xrpkrdyj",        // optional, e.g. your Formspree URL
+  socials:{Instagram:"",YouTube:"",GitHub:""}
+};
+const PLANS=[
+ ["Starter","₹1,499",["Single-page website","Responsive design","Basic animations","Contact section","Free hosting option on a GitHub Pages subdomain"]],
+ ["Professional","₹3,499",["Up to 5 pages","Premium custom design","Advanced animations","Basic SEO","Contact form integration","Social media integration","Custom domain and hosting setup help"]],
+ ["Premium","₹5,999",["Up to 10 pages","Advanced custom design","Premium animations","Advanced on-page SEO","Custom integrations","Priority support","Domain and hosting setup help"]]];
+const MAINT="₹499";
+const SERVICES=[["Youtube","Content creator websites","One home for your videos, links and collabs."],["Briefcase","Business websites","Show what you sell and how to reach you."],["User","Personal portfolio websites","Present your work and skills clearly."],["Rocket","Landing page development","A focused page built around one action."],["RefreshCw","Website redesign","A fresh, faster look for an existing site."],["Wrench","Website maintenance","Updates and fixes so your site stays healthy."]];
+const STEPS=["Discuss your requirements","Finalize pricing and project scope","Confirm the advance payment","Design, develop and review the website","Launch after final approval and payment"];
+const FAQ=[["How much does a website cost?",`Plans are ${PLANS.map(p=>p[1]).join(", ")}. The final quote depends on your scope.`],["How long does development take?","It depends on pages, features and how soon content is ready. We agree a timeline before the advance."],["Is hosting included?","Starter can use free GitHub Pages hosting. Paid hosting is billed separately."],["Can I get a custom domain?","Yes. I can help set it up; registration is paid separately."],["Do you provide website maintenance?",`Yes, optional plans start at ${MAINT}/month.`],["Can I request revisions?","Yes. The number of revision rounds is agreed in the project scope."],["How does the payment process work?","We fix scope and price, you pay an advance, and the balance is due at final approval, before launch."]];
+const LINKS=["Home","About","Services","Pricing","Contact"];
+// ===================================
+const h=React.createElement,{useState,useEffect}=React;
+const M=window.Motion;
+const Icon=n=>h((window.LucideReact||{})[n]||"span",{size:28,className:"text-blue-400","aria-hidden":true});
+const Rise=(p,...c)=>M?h(M.motion.div,{initial:{y:16},whileInView:{y:0},viewport:{once:true},...p},...c):h("div",p,...c);
+const Btn=(label,href,cls="",on)=>h("a",{href,className:"btn "+cls,onClick:on},label);
+const Sec=(id,title,...c)=>h("section",{id},h("h2",null,title),...c);
+const grid="grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
+
+function Modal({title,close,children}){
+ useEffect(()=>{const k=e=>e.key==="Escape"&&close();addEventListener("keydown",k);return()=>removeEventListener("keydown",k)},[]);
+ return h("div",{className:"fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4",onClick:close},
+  h("div",{role:"dialog","aria-modal":true,"aria-label":title,className:"glass !bg-[#0a0f24] p-6 w-full max-w-xl max-h-[80%] overflow-auto",onClick:e=>e.stopPropagation()},
+   h("div",{className:"flex justify-between gap-4 mb-4"},h("h3",{className:"text-xl font-bold"},title),h("button",{onClick:close,autoFocus:true,className:"underline"},"Close")),children));
+}
+
+function Booking({plan,setPlan,type,setType}){
+ const [v,setV]=useState({}),[err,setErr]=useState({}),[msg,setMsg]=useState(""),[ready,setReady]=useState(""),[busy,setBusy]=useState(false);
+ const all={...v,plan,type};
+ const fields=[["name","Client name"],["email","Email address","email"],["business","Business or channel name"],["type","Website type",SERVICES.map(s=>s[1])],["budget","Budget",["₹1,499 – ₹3,499","₹3,499 – ₹5,999","Above ₹5,999"]],["plan","Preferred package",PLANS.map(p=>p[0])],["domain","Domain requirement",["I have a domain","I need a domain","Free subdomain is fine","Not sure"]],["desc","Project description","area"]];
+ const change=(k,x)=>{setReady("");setMsg("");k==="plan"?setPlan(x):k==="type"?setType(x):setV({...v,[k]:x})};
+ const submit=async e=>{e.preventDefault();const er={};
+  fields.forEach(([k,l])=>{if(!(all[k]||"").trim())er[k]=`Enter ${l.toLowerCase()}`});
+  if(all.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(all.email))er.email="Enter a valid email, like name@site.com";
+  if(all.desc&&all.desc.trim().length<20)er.desc="Add at least 20 characters";
+  setErr(er);const first=Object.keys(er)[0];if(first){document.getElementById(first).focus();return}
+  const text=fields.map(([k,l])=>`${l}: ${all[k]}`).join("\n");
+  if(!CONFIG.formEndpoint){setReady(text);setMsg("Not sent yet. Send your details by email or WhatsApp below.");return}
+  setBusy(true);
+  try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(all)});if(!r.ok)throw 0;setV({});setPlan("");setType("");setReady("");setMsg("Inquiry sent. I’ll reply by email.")}
+  catch{setReady(text);setMsg("Sending failed. Use email or WhatsApp below.")}
+  setBusy(false)};
+ const q=encodeURIComponent(ready||"Hi Rishabh, I’d like to discuss a website.");
+ return h("form",{onSubmit:submit,noValidate:true,className:"glass p-6 grid gap-4 sm:grid-cols-2"},
+  fields.map(([k,l,t])=>{const p={id:k,value:all[k]||"",onChange:e=>change(k,e.target.value),"aria-invalid":!!err[k],"aria-describedby":err[k]?k+"-e":undefined};
+   return h("div",{key:k,className:t==="area"?"sm:col-span-2":""},h("label",{htmlFor:k,className:"block mb-1 text-sm"},l),
+    Array.isArray(t)?h("select",p,h("option",{value:""},"Choose one"),t.map(o=>h("option",{key:o},o))):t==="area"?h("textarea",{...p,rows:4}):h("input",{...p,type:t||"text"}),
+    err[k]&&h("p",{id:k+"-e",className:"text-pink-400 text-sm mt-1"},err[k]))}),
+  h("div",{className:"sm:col-span-2 flex flex-wrap gap-3 items-center"},
+   h("button",{className:"btn",disabled:busy},busy?"Sending…":"Submit inquiry"),
+   Btn("Email me",`mailto:${CONFIG.email}?subject=Website%20inquiry&body=${q}`,"alt"),
+   CONFIG.whatsapp?h("a",{className:"btn alt",target:"_blank",rel:"noopener",href:`https://wa.me/${CONFIG.whatsapp}?text=${q}`},"WhatsApp"):h("span",{className:"text-sm text-slate-400"},"WhatsApp number coming soon"),
+   h("p",{role:"status",className:"w-full text-blue-300"},msg)));
+}
+
+function App(){
+ const [menu,setMenu]=useState(false),[legal,setLegal]=useState(null),[open,setOpen]=useState(0),[plan,setPlan]=useState(""),[type,setType]=useState("");
+ const nav=cls=>LINKS.map(l=>h("a",{key:l,href:"#"+l.toLowerCase(),className:"hover:text-blue-300 "+cls,onClick:()=>setMenu(false)},l));
+ const logo=h("a",{href:"#home",className:"d text-2xl font-bold"},"RRS",h("span",{className:"text-blue-500"},"."));
+ return h(React.Fragment,null,
+  h("header",{className:"sticky z-40 bg-[#040611]/90 backdrop-blur border-b border-indigo-900/50",style:{top:"env(safe-area-inset-top,0px)"}},
+   h("nav",{className:"max-w-6xl mx-auto flex items-center justify-between p-4"},logo,
+    h("div",{className:"hidden md:flex gap-6 items-center"},nav(""),Btn("Hire me","#contact","!py-2")),
+    h("button",{className:"md:hidden","aria-label":"Toggle menu","aria-expanded":menu,onClick:()=>setMenu(!menu)},Icon(menu?"X":"Menu"))),
+   menu&&h("div",{className:"md:hidden flex flex-col gap-4 p-5"},nav(""),Btn("Hire me","#contact","text-center",()=>setMenu(false)))),
+  h("main",null,
+   h("section",{id:"home",className:"grid lg:grid-cols-2 gap-12 items-center relative",onPointerMove:e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.background=`radial-gradient(500px at ${e.clientX-r.left}px ${e.clientY-r.top}px,rgba(75,80,255,.18),transparent)`}},
+    Rise(null,h("h1",{className:"text-5xl lg:text-6xl font-bold leading-tight"},"Your Vision. My Code. Your Digital Success."),
+     h("p",{className:"my-6 text-lg text-slate-300"},"Hi, I'm Rishabh Raj Singh, a freelance web developer helping creators and businesses build stunning, fast, and professional websites that stand out."),
+     h("div",{className:"flex flex-wrap gap-3"},Btn("Start your project","#contact"),Btn("See my services","#services","alt"))),
+    h("div",{className:"relative py-8","aria-hidden":true,style:{perspective:"900px"}},
+     h("div",{className:"glass p-4 shadow-2xl shadow-indigo-700/40",style:{transform:"rotateY(-12deg) rotateX(6deg)"}},
+      h("div",{className:"flex gap-2 mb-4"},["#ff5f57","#febc2e","#28c840"].map(c=>h("i",{key:c,className:"w-3 h-3 rounded-full",style:{background:c}}))),
+      h("div",{className:"h-32 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 mb-3"}),
+      h("div",{className:"grid grid-cols-3 gap-3"},[1,2,3].map(i=>h("div",{key:i,className:"glass h-20"})))),
+     h("code",{className:"fl glass absolute top-0 right-2 p-3 text-blue-300"},"<YourBrand />"),
+     h("code",{className:"fl glass absolute bottom-1 left-0 p-3 text-purple-300",style:{animationDelay:"-3s"}},"deploy();"))),
+   Sec("about","About me",h("p",{className:"max-w-2xl text-lg text-slate-300 leading-relaxed"},"I love technology and the point where code meets creative design. I build websites that help creators and businesses establish a clear online presence: easy to read, quick to load and true to your brand. You talk directly with the person building your site, from first idea to launch.")),
+   Sec("services","Services",h("div",{className:grid},SERVICES.map(([i,t,d])=>h("article",{key:t,className:"glass glow p-6"},Icon(i),h("h3",{className:"text-xl font-bold my-3"},t),h("p",{className:"text-slate-300 mb-5"},d),Btn("Get started","#contact","alt !py-2",()=>setType(t)))))),
+   Sec("pricing","Pricing",h("div",{className:"grid gap-5 lg:grid-cols-3"},PLANS.map(([n,p,f],i)=>h("article",{key:n,className:"glass glow p-7 flex flex-col "+(i===1?"!border-purple-400 !bg-indigo-500/20":"")},
+      h("h3",{className:"text-xl font-bold"},n,i===1&&h("span",{className:"ml-3 text-xs bg-purple-600 px-3 py-1 rounded-full"},"Recommended")),h("p",{className:"d text-4xl font-bold my-4"},p),
+      h("ul",{className:"space-y-2 mb-6 flex-1 text-slate-300"},f.map(x=>h("li",{key:x},"✓ "+x))),Btn("Choose "+n,"#contact","text-center",()=>setPlan(n))))),
+     h("p",{className:"mt-5 text-slate-400"},"Custom domain registration and paid hosting charges are separate.")),
+   Sec("maintenance","Website maintenance",h("div",{className:"glass p-7"},h("p",{className:"d text-3xl font-bold mb-4"},`Optional, from ${MAINT}/month`),h("ul",{className:"grid sm:grid-cols-2 gap-2 mb-6"},["Minor content updates","Bug fixes","Website health checks","Image and text updates","Basic technical support"].map(x=>h("li",{key:x},"✓ "+x))),Btn("Ask about maintenance","#contact","",()=>setType("Website maintenance")))),
+   Sec("process","How it works",h("ol",{className:"border-l-2 border-indigo-600 ml-4"},STEPS.map((s,i)=>h("li",{key:s,className:"pl-8 pb-8 relative"},h("span",{className:"absolute -left-4 w-8 h-8 rounded-full bg-indigo-600 grid place-items-center"},i+1),Rise(null,h("p",{className:"text-lg pt-1"},s)))))),
+   Sec("contact","Start your project",h(Booking,{plan,setPlan,type,setType})),
+   Sec("faq","Questions",FAQ.map(([q,a],i)=>h("div",{key:q,className:"glass mb-3"},h("button",{className:"w-full text-left p-5 flex justify-between gap-4 font-semibold","aria-expanded":open===i,onClick:()=>setOpen(open===i?-1:i)},q,h("span",null,open===i?"−":"+")),open===i&&Rise({initial:{y:-8},animate:{y:0},className:"px-5 pb-5 text-slate-300"},a))))),
+  h("footer",{className:"border-t border-indigo-900/50 p-8 text-center space-y-4 text-slate-400"},logo,h("p",null,"Rishabh Raj Singh, Freelance Web Developer"),
+   h("div",{className:"flex flex-wrap justify-center gap-4"},nav("")),
+   h("div",{className:"flex justify-center gap-4"},Object.entries(CONFIG.socials).map(([n,u])=>u?h("a",{key:n,href:u,target:"_blank",rel:"noopener",className:"underline"},n):h("span",{key:n},n+" (soon)"))),
+   h("p",null,h("a",{href:"mailto:"+CONFIG.email},CONFIG.email)),
+   h("p",null,`© ${new Date().getFullYear()} Rishabh Raj Singh`),
+   h("div",{className:"flex justify-center gap-4"},["Privacy Policy","Terms and Conditions"].map(t=>h("button",{key:t,className:"underline",onClick:()=>setLegal(t)},t)))),
+  legal&&h(Modal,{title:legal,close:()=>setLegal(null)},h("p",{className:"text-slate-300"},legal==="Privacy Policy"?"Details you enter are used only to reply to your inquiry and are not sold. They reach me only when you send them by email, WhatsApp or the connected form service, whose own privacy terms also apply. Contact me to have them deleted.":"Scope, price, timeline and revisions are agreed in writing before work starts. An advance is required, and the balance is due before launch. Domain and paid hosting fees are separate.")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>
